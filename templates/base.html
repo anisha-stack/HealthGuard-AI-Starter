@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HealthGuard AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">H</span><span>HealthGuard <b>AI</b></span></a>
+  <nav><a href="/">Home</a><a href="/dashboard">Dashboard</a><a href="/assessment">Assessment</a><a href="/explainability">Explainability</a><a href="/history">History</a></nav>
+  <a class="nav-cta" href="/assessment">Start assessment <span>↗</span></a>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>HEALTHGUARD AI <span>•</span> EDUCATIONAL RESEARCH PROTOTYPE</footer>
+</body></html>

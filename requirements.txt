@@ -1,0 +1,11 @@
+Flask>=3.0,<4
+pandas>=2.2,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+xgboost>=2.1,<4
+shap>=0.46,<1
+joblib>=1.4,<2
+matplotlib>=3.9,<4
+reportlab>=4.2,<5
+gunicorn>=22,<24
+scipy>=1.13,<2

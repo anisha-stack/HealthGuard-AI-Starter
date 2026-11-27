@@ -1,0 +1,479 @@
+
+{% extends "base.html" %}
+{% block title %}Assessment | HealthGuard AI{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="eyebrow">EDUCATIONAL ASSESSMENT</div>
+    <h1>Health <em>Assessment</em></h1>
+    <p>Select a condition and enter the corresponding dataset features.</p>
+</section>
+
+<div class="panel">
+    <h2>Select Disease</h2>
+    <select id="diseaseSelect" class="form-control">
+        <option value="diabetes">Diabetes</option>
+        <option value="heart">Heart Disease</option>
+        <option value="kidney">Chronic Kidney Disease</option>
+    </select>
+</div>
+
+<form id="assessmentForm" class="panel">
+
+    <!-- DIABETES -->
+    <div id="diabetesFields" class="disease-fields">
+        <h2>Diabetes Assessment</h2>
+
+        <div class="form-grid">
+            <label>Pregnancies
+                <input name="Pregnancies" type="number" min="0" required>
+            </label>
+
+            <label>Glucose (mg/dL)
+                <input name="Glucose" type="number" min="0" required>
+            </label>
+
+            <label>Blood Pressure (mmHg)
+                <input name="BloodPressure" type="number" min="0" required>
+            </label>
+
+            <label>Skin Thickness (mm)
+                <input name="SkinThickness" type="number" min="0" required>
+            </label>
+
+            <label>Insulin (mu U/ml)
+                <input name="Insulin" type="number" min="0" required>
+            </label>
+
+            <label>BMI
+                <input name="BMI" type="number" min="0" step="any" required>
+            </label>
+
+            <label>Diabetes Pedigree Function
+                <input name="DiabetesPedigreeFunction" type="number" min="0" step="any" required>
+            </label>
+
+            <label>Age (years)
+                <input name="Age" type="number" min="1" required>
+            </label>
+        </div>
+    </div>
+
+    <!-- HEART DISEASE -->
+    <div id="heartFields" class="disease-fields" hidden>
+        <h2>Heart Disease Assessment</h2>
+
+        <div class="form-grid">
+            <label>Age
+                <input name="age" type="number" min="1" required>
+            </label>
+
+            <label>Sex
+                <select name="sex" required>
+                    <option value="1">Male (1)</option>
+                    <option value="0">Female (0)</option>
+                </select>
+            </label>
+
+            <label>Chest Pain Type
+                <select name="cp" required>
+                    <option value="1">Type 1</option>
+                    <option value="2">Type 2</option>
+                    <option value="3">Type 3</option>
+                    <option value="4">Type 4</option>
+                </select>
+            </label>
+
+            <label>Resting Blood Pressure
+                <input name="trestbps" type="number" min="0" required>
+            </label>
+
+            <label>Cholesterol
+                <input name="chol" type="number" min="0" required>
+            </label>
+
+            <label>Fasting Blood Sugar
+                <select name="fbs" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </label>
+
+            <label>Resting ECG
+                <select name="restecg" required>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+            </label>
+
+            <label>Maximum Heart Rate
+                <input name="thalach" type="number" min="0" required>
+            </label>
+
+            <label>Exercise Induced Angina
+                <select name="exang" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </label>
+
+            <label>ST Depression
+                <input name="oldpeak" type="number" step="any" required>
+            </label>
+
+            <label>Slope
+                <select name="slope" required>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </label>
+
+            <label>Number of Major Vessels
+                <input name="ca" type="number" min="0" max="3" required>
+            </label>
+
+            <label>Thal
+                <select name="thal" required>
+                    <option value="3">3</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                </select>
+            </label>
+        </div>
+    </div>
+
+    <!-- CHRONIC KIDNEY DISEASE -->
+    <div id="kidneyFields" class="disease-fields" hidden>
+        <h2>Chronic Kidney Disease Assessment</h2>
+
+        <div class="form-grid">
+            <label>Age
+                <input name="age" type="number" min="1" required>
+            </label>
+
+            <label>Blood Pressure
+                <input name="bp" type="number" min="0" required>
+            </label>
+
+            <label>Specific Gravity
+                <input name="sg" type="number" step="any" required>
+            </label>
+
+            <label>Albumin (0-5)
+                <input name="al" type="number" min="0" max="5" required>
+            </label>
+
+            <label>Sugar (0-5)
+                <input name="su" type="number" min="0" max="5" required>
+            </label>
+
+            <label>Blood Glucose Random
+                <input name="bgr" type="number" min="0" required>
+            </label>
+
+            <label>Blood Urea
+                <input name="bu" type="number" min="0" required>
+            </label>
+
+            <label>Serum Creatinine
+                <input name="sc" type="number" min="0" step="any" required>
+            </label>
+
+            <label>Sodium
+                <input name="sod" type="number" step="any" required>
+            </label>
+
+            <label>Potassium
+                <input name="pot" type="number" step="any" required>
+            </label>
+
+            <label>Hemoglobin
+                <input name="hemo" type="number" step="any" required>
+            </label>
+
+            <label>Packed Cell Volume
+                <input name="pcv" type="number" step="any" required>
+            </label>
+
+            <label>White Blood Cell Count
+                <input name="wbcc" type="number" step="any" required>
+            </label>
+
+            <label>Red Blood Cell Count
+                <input name="rbcc" type="number" step="any" required>
+            </label>
+
+            <label>Red Blood Cells
+                <select name="rbc" required>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                </select>
+            </label>
+
+            <label>Pus Cell
+                <select name="pc" required>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                </select>
+            </label>
+
+            <label>Pus Cell Clumps
+                <select name="pcc" required>
+                    <option value="notpresent">Not Present</option>
+                    <option value="present">Present</option>
+                </select>
+            </label>
+
+            <label>Bacteria
+                <select name="ba" required>
+                    <option value="notpresent">Not Present</option>
+                    <option value="present">Present</option>
+                </select>
+            </label>
+
+            <label>Hypertension
+                <select name="htn" required>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </label>
+
+            <label>Diabetes Mellitus
+                <select name="dm" required>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </label>
+
+            <label>Coronary Artery Disease
+                <select name="cad" required>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </label>
+
+            <label>Appetite
+                <select name="appet" required>
+                    <option value="good">Good</option>
+                    <option value="poor">Poor</option>
+                </select>
+            </label>
+
+            <label>Pedal Edema
+                <select name="pe" required>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </label>
+
+            <label>Anemia
+                <select name="ane" required>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+            </label>
+        </div>
+    </div>
+
+    <button type="submit" class="button primary">
+        Run Assessment
+    </button>
+
+    <div id="predictionResult" class="panel" hidden aria-live="polite"></div>
+
+</form>
+
+<div class="disclaimer">
+    Educational research prototype only. Enter values from appropriate medical records.
+    Model predictions are not a diagnosis and must not guide treatment decisions.
+</div>
+
+<style>
+.form-control,
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #09130d;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+#diseaseSelect {
+    margin-top: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.form-grid label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.disease-fields h2 {
+    margin-top: 10px;
+}
+
+#assessmentForm button {
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+const diseaseSelect = document.getElementById("diseaseSelect");
+const form = document.getElementById("assessmentForm");
+const resultBox = document.getElementById("predictionResult");
+
+function showDiseaseFields() {
+    document.querySelectorAll(".disease-fields").forEach(section => {
+        const active = section.id === diseaseSelect.value + "Fields";
+
+        section.hidden = !active;
+
+        section.querySelectorAll("input, select").forEach(input => {
+            input.disabled = !active;
+        });
+    });
+
+    resultBox.hidden = true;
+}
+
+diseaseSelect.addEventListener("change", showDiseaseFields);
+showDiseaseFields();
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const disease = diseaseSelect.value;
+    const activeSection = document.getElementById(disease + "Fields");
+    const inputs = {};
+
+    activeSection.querySelectorAll("input, select").forEach(field => {
+        inputs[field.name] = field.value;
+    });
+
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = "Processing...";
+
+    resultBox.hidden = false;
+    resultBox.textContent = "Running model assessment...";
+
+    try {
+        const response = await fetch("/api/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                disease: disease,
+                inputs: inputs
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Prediction failed.");
+        }
+
+        const result = data.result;
+
+        const probability = result.probability === null
+            ? "Not available"
+            : (result.probability * 100).toFixed(2) + "%";
+
+        resultBox.replaceChildren();
+
+        const heading = document.createElement("h2");
+        heading.textContent = result.disease + " Result";
+
+        const prediction = document.createElement("p");
+        prediction.textContent = result.prediction;
+
+        const score = document.createElement("p");
+        score.textContent =
+            "Positive-class model probability: " + probability;
+
+        const note = document.createElement("p");
+        note.textContent = result.disclaimer;
+
+        resultBox.append(heading, prediction, score, note);
+
+        // SHAP Explainability
+        const explanations = result.explanations || [];
+
+        const explainHeading = document.createElement("h3");
+        explainHeading.textContent =
+            "Top 5 SHAP Feature Contributions";
+
+        resultBox.appendChild(explainHeading);
+
+        if (explanations.length > 0) {
+            const explanationList = document.createElement("ul");
+
+            explanations.forEach(item => {
+                const listItem = document.createElement("li");
+
+                const impact = Number(item.impact);
+
+                const direction = impact >= 0
+                    ? "Pushes towards positive class"
+                    : "Pushes away from positive class";
+
+                listItem.textContent =
+                    item.feature + " : " +
+                    impact.toFixed(4) + " (" + direction + ")";
+
+                explanationList.appendChild(listItem);
+            });
+
+            resultBox.appendChild(explanationList);
+
+        } else {
+            const message = document.createElement("p");
+
+            message.textContent =
+                "SHAP explanation is currently unavailable.";
+
+            resultBox.appendChild(message);
+        }
+
+        const shapNote = document.createElement("p");
+
+        shapNote.textContent =
+            "SHAP values explain how features influence the model output. " +
+            "They do not establish medical causes or diagnosis.";
+
+        resultBox.appendChild(shapNote);
+
+    } catch (error) {
+        resultBox.textContent = error.message;
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Run Assessment";
+    }
+});
+</script>
+
+{% endblock %}

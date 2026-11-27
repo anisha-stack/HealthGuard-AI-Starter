@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}HealthGuard AI | Intelligent Health Insights{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><i></i> EXPLAINABLE HEALTH INTELLIGENCE</div>
+    <h1>Smarter health.<br><em>Earlier insights.</em></h1>
+    <p class="lead">An explainable machine-learning framework exploring early risk signals across multiple chronic diseases.</p>
+    <div class="actions"><a class="button primary" href="/assessment">Start assessment <span>↗</span></a><a class="button secondary" href="/dashboard">Explore dashboard</a></div>
+    <div class="trust-line"><span>✦</span> Random Forest&nbsp; · &nbsp;XGBoost&nbsp; · &nbsp;SHAP</div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="visual-label">AI HEALTH OVERVIEW <span>● LIVE UI</span></div>
+    <div class="visual-card main-card">
+      <div class="card-top"><span>HEALTH INTELLIGENCE</span><span class="live-dot">●</span></div>
+      <div class="pulse-wrap"><div class="pulse-ring">✚</div><div><small>ANALYSIS ENGINE</small><h3>HealthGuard <b>AI</b></h3><small>Explainable ML framework</small></div></div>
+      <div class="metric-row"><div><small>MODELS</small><strong>03</strong></div><div><small>ALGORITHMS</small><strong>RF + XGB</strong></div><div><small>EXPLAINER</small><strong>SHAP</strong></div></div>
+      <div class="mini-chart"><span style="height:28%"></span><span style="height:45%"></span><span style="height:36%"></span><span style="height:68%"></span><span style="height:52%"></span><span style="height:82%"></span><span style="height:62%"></span><span style="height:95%"></span><span style="height:70%"></span><span style="height:88%"></span><span style="height:58%"></span><span style="height:76%"></span></div>
+      <div class="chart-caption"><span>Illustrative interface preview</span><span>NOT PATIENT DATA</span></div>
+    </div>
+    <div class="float-chip chip-one"><span>✦</span> Explainable AI</div><div class="float-chip chip-two"><span>⌁</span> Multi-disease insights</div>
+  </div>
+</section>
+<section class="feature-strip"><div><b>01</b><span>Multi-disease<br>assessment</span></div><div><b>02</b><span>Model-based<br>risk estimation</span></div><div><b>03</b><span>SHAP feature<br>explanations</span></div><div><b>04</b><span>Downloadable<br>reports</span></div></section>
+<section class="section"><div class="section-heading"><div class="eyebrow">THE PLATFORM</div><h2>Intelligence with <em>transparency.</em></h2></div><div class="feature-grid">
+  <article class="feature-card"><div class="feature-icon">⌁</div><h3>Multiple conditions</h3><p>Separate models for diabetes, heart disease and chronic kidney disease.</p></article>
+  <article class="feature-card"><div class="feature-icon">◉</div><h3>Explainable predictions</h3><p>Understand which input features influence a model output using SHAP.</p></article>
+  <article class="feature-card"><div class="feature-icon">▤</div><h3>Prediction history</h3><p>Review saved educational assessment records and generate PDF summaries.</p></article>
+</div></section>
+<div class="disclaimer">HealthGuard AI is an educational research prototype, not a medical diagnostic tool. Do not use its outputs to make healthcare decisions.</div>
+{% endblock %}

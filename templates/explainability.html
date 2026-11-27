@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}Explainability | HealthGuard AI{% endblock %}
+
+{% block content %}
+
+<section class="page-head">
+    <div class="eyebrow">TRANSPARENT MACHINE LEARNING</div>
+
+    <h1>
+        Understand the <em>prediction.</em>
+    </h1>
+
+    <p>
+        Explore how machine learning features influence
+        predictions across three chronic disease models.
+    </p>
+</section>
+
+
+<div class="panel" style="margin-bottom:28px;">
+
+    <div class="feature-icon">✳</div>
+
+    <h2>Global SHAP Feature Importance</h2>
+
+    <p class="muted">
+        Features are ranked according to their mean absolute
+        SHAP values across representative dataset records.
+    </p>
+
+</div>
+
+
+{% set diseases = [
+    ("diabetes", "Diabetes", "Diabetes Prediction Model"),
+    ("heart", "Heart Disease", "Heart Disease Prediction Model"),
+    ("kidney", "Chronic Kidney Disease", "CKD Prediction Model")
+] %}
+
+
+{% for key, name, subtitle in diseases %}
+
+<div class="panel" style="margin-bottom:28px;">
+
+    <div class="eyebrow">
+        {{ subtitle }}
+    </div>
+
+    <h2>{{ name }}</h2>
+
+
+    {% if importance_data.get(key) %}
+
+        {% set max_value = importance_data[key][0].importance %}
+
+
+        <div style="margin-top:28px;">
+
+            {% for item in importance_data[key] %}
+
+                {% set bar_width = (
+                    item.importance / max_value * 100
+                    if max_value > 0 else 0
+                ) %}
+
+                <div style="margin-bottom:24px;">
+
+                    <div style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        gap:12px;
+                        margin-bottom:9px;
+                        font-size:14px;
+                    ">
+
+                        <strong>
+                            {{ item.feature }}
+                        </strong>
+
+                        <span class="muted">
+                            {{ "%.5f"|format(item.importance) }}
+                        </span>
+
+                    </div>
+
+<div
+    role="progressbar"
+    aria-valuenow="{{ bar_width|round(0)|int }}"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    style="
+        width:100%;
+        height:10px;
+        background:rgba(255,255,255,0.08);
+        border-radius:20px;
+        overflow:hidden;
+    "
+>
+    <div
+        style="
+            height:100%;
+            width:100%;
+            background:linear-gradient(90deg, #39d6a3, #55a9ff);
+            border-radius:20px;
+        "
+    ></div>
+</div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <p class="muted" style="font-size:12px;">
+            Analysis method: Mean Absolute SHAP Value
+        </p>
+
+
+    {% elif errors.get(key) %}
+
+        <div style="
+            padding:16px;
+            border-radius:12px;
+            background:rgba(255,90,90,0.08);
+            color:#ff9999;
+        ">
+
+            <strong>SHAP calculation unavailable</strong>
+
+            <p style="margin-top:8px;">
+                {{ errors[key] }}
+            </p>
+
+        </div>
+
+
+    {% else %}
+
+        <p class="muted">
+            No SHAP importance data available for this model.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+
+<div class="panel" style="margin-top:30px;">
+
+    <div class="eyebrow">
+        INTERPRETATION
+    </div>
+
+    <h2>Understanding SHAP values</h2>
+
+    <p class="muted">
+        Global SHAP importance summarizes the average absolute
+        contribution of each feature across representative
+        dataset records.
+    </p>
+
+    <p class="muted">
+        A higher SHAP importance value indicates that a feature
+        has a greater influence on the model output.
+    </p>
+
+    <p class="muted">
+        SHAP values explain model behavior. They do not establish
+        medical causes, confirm a diagnosis, or replace professional
+        medical advice.
+    </p>
+
+</div>
+
+
+<div style="
+    text-align:center;
+    padding:25px 10px;
+    margin-top:20px;
+">
+
+    <p class="muted" style="font-size:12px;">
+        HEALTHGUARD AI • EXPLAINABLE MACHINE LEARNING
+        • EDUCATIONAL RESEARCH PROTOTYPE
+    </p>
+
+</div>
+
+
+{% endblock %}
